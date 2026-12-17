@@ -1,36 +1,48 @@
 # MediAxis — Complete Hospital Management Platform
 
-A complete static hospital management website with a working demo console.
+A complete **multi-page** hospital management website with a working demo
+console. Every section and every module has its own page with its own URL.
 No database, backend or build step is required.
 
-## Website pages
+## Website pages (separate page per section)
 
-- Home — product overview, patient journey, solutions, security, benefits and FAQ
-- Solutions — hospitals, clinics, chains, diagnostic centres, day-care and pharmacy
-- Modules — complete module catalogue
-- Pricing — clinic, hospital and chain plans
-- Resources — implementation guides and go-live timeline
-- Contact — demo request form (generates a local reference; sends nothing to a server)
+| Page | File |
+| --- | --- |
+| Home | `index.html` |
+| Solutions | `solutions.html` |
+| Modules (searchable catalogue of all 17) | `modules.html` |
+| Pricing (monthly/yearly toggle) | `pricing.html` |
+| Resources & implementation guide | `resources.html` |
+| Contact / book a demo | `contact.html` |
 
-## Live demo console modules
+## Console pages (separate page per module, inside `app/`)
 
-- Command dashboard with KPIs, patient flow, bed occupancy and alerts
-- Patients & UHID — register, search, filter, view, edit, delete, CSV export
-- Appointments & OPD — booking, tokens and queue status updates
-- Doctors & staff — directory, duty status and appointment booking
-- Beds & wards — live occupancy, admit patients and discharge flow
-- Pharmacy & inventory — stock control, low-stock alerts and valuation
-- Billing & insurance — invoices, balances, collections and CSV export
-- Laboratory — test orders and report status tracking
-- Emergency & ambulance — triage cases and fleet dispatch status
-- OT & surgery — theatre scheduling and procedure status
-- Blood bank — group-wise stock, requests and issue control
-- Insurance claims — TPA/scheme tracking to settlement
-- HR & payroll — duty roster, shifts, attendance and payroll totals
-- Assets & maintenance — equipment register and AMC tracking
-- Feedback & grievances — patient ratings and resolution tracking
-- Reports & analytics — collection rate, occupancy, department load, exports and print
-- Settings & access — hospital profile, role plan and demo data controls
+- `app/dashboard.html` — command dashboard, KPIs, patient flow, alerts
+- `app/patients.html` — patients & UHID (register, search, edit, delete, CSV)
+- `app/appointments.html` — appointments & OPD queue
+- `app/doctors.html` — doctors & staff directory
+- `app/beds.html` — beds & wards (admit / discharge)
+- `app/pharmacy.html` — pharmacy & inventory
+- `app/billing.html` — billing & collections
+- `app/lab.html` — laboratory orders & reports
+- `app/emergency.html` — emergency cases & ambulance fleet
+- `app/surgery.html` — OT & surgery schedule
+- `app/blood-bank.html` — blood stock, requests & issue
+- `app/insurance.html` — insurance / TPA claims
+- `app/hr.html` — HR roster, attendance & payroll
+- `app/assets.html` — equipment assets & AMC maintenance
+- `app/feedback.html` — patient feedback & grievances
+- `app/reports.html` — reports, analytics, CSV export & print
+- `app/settings.html` — hospital profile, roles & demo controls
+
+Shared code lives in `assets/css/main.css` (design system) and
+`assets/js/core.js` (data, modules and interactions). All pages share the
+same demo data, so a patient registered on one page appears everywhere.
+
+Advanced touches: modules mega-menu, department command tabs, scroll-reveal
+animations, animated counters, module search, pricing toggle, console
+notifications panel, global search with live results (Ctrl+K), and
+print-ready reports.
 
 ## Data
 
@@ -43,7 +55,7 @@ role-based access, a database, backups and audit logs.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+Serve the folder (recommended, so all pages link correctly):
 
 ```bash
 python3 -m http.server 8000
@@ -55,9 +67,3 @@ Then visit `http://localhost:8000`.
 
 This is a static site. It can be hosted on GitHub Pages:
 repository **Settings → Pages → Deploy from a branch → main → / (root)**.
-
-## Files
-
-- `index.html` — website structure and marketing pages
-- `styles.css` — complete responsive design system
-- `app.js` — demo data, console modules and interactions

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Dashboard — MediAxis Console</title>
+<meta name="description" content="MediAxis hospital console: Command Dashboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f73'/%3E%3Cpath d='M18 46V18l14 18 14-18v28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%232dd4bf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="console-mode" data-module="dashboard">
+<section class="console-view">
+  <div class="console-shell">
+    <aside class="console-sidebar">
+      <div class="console-brand"><span class="brand-mark small"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span><div><strong>MediAxis</strong><small>City Care Hospital</small></div></div>
+      <nav class="console-nav" id="consoleNav" aria-label="Hospital modules"><a class="active" href="dashboard.html"><span>⌂</span>Command Dashboard</a><a class="" href="patients.html"><span>♡</span>Patients</a><a class="" href="appointments.html"><span>▦</span>Appointments</a><a class="" href="doctors.html"><span>✚</span>Doctors</a><a class="" href="beds.html"><span>▤</span>Beds</a><a class="" href="pharmacy.html"><span>⬢</span>Pharmacy</a><a class="" href="billing.html"><span>₹</span>Billing</a><a class="" href="lab.html"><span>⌬</span>Laboratory</a><a class="" href="emergency.html"><span>◉</span>Emergency</a><a class="" href="surgery.html"><span>✂</span>OT</a><a class="" href="blood-bank.html"><span>◆</span>Blood Bank</a><a class="" href="insurance.html"><span>▣</span>Insurance Claims</a><a class="" href="hr.html"><span>◐</span>HR</a><a class="" href="assets.html"><span>⚒</span>Assets</a><a class="" href="feedback.html"><span>★</span>Feedback</a><a class="" href="reports.html"><span>↗</span>Reports</a><a class="" href="settings.html"><span>⚙</span>Settings</a></nav>
+      <div class="sidebar-card"><strong>Demo workspace</strong><span>Sample data is saved only in this browser. No database is connected.</span><button id="resetDemoBtn">Reset sample data</button></div>
+      <a class="back-site" href="../index.html">← Back to website</a>
+    </aside>
+    <div class="console-main">
+      <div class="console-topbar">
+        <div><p id="consoleDate"></p><h2 id="consoleTitle">Command Dashboard</h2></div>
+        <div class="console-tools">
+          <div class="search-wrap">
+            <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search patient, doctor, invoice… (Ctrl+K)"></label>
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+          <div class="notif-wrap">
+            <button class="icon-btn notif-btn" id="notifBtn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+              <em id="notifCount"></em>
+            </button>
+            <div class="notif-panel" id="notifPanel" hidden></div>
+          </div>
+          <button class="icon-btn" id="printBtn" title="Print current report" aria-label="Print current report">⎙</button>
+          <span class="admin-chip"><span class="avatar teal">AD</span><span><strong>Admin</strong><small>Hospital manager</small></span></span>
+        </div>
+      </div>
+      <div id="consoleContent"></div>
+    </div>
+  </div>
+</section>
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.MEDIAXIS_BASE="../";</script>
+<script src="../assets/js/core.js"></script>
+</body>
+</html>

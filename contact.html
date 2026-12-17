@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Demo — MediAxis Hospital Platform</title>
+<meta name="description" content="Book a MediAxis hospital workflow demo for your facility.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f73'/%3E%3Cpath d='M18 46V18l14 18 14-18v28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%232dd4bf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="contact">
+<div class="utility-bar">
+  <div class="wrap utility-inner">
+    <span>Complete hospital operations · One connected platform</span>
+    <span class="utility-links"><a href="resources.html">Implementation guide</a><a href="contact.html" class="active">Talk to sales</a><span class="demo-pill">Live demo included</span></span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="index.html" aria-label="MediAxis home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span>
+      <span class="brand-text">Medi<strong>Axis</strong><small>HOSPITAL PLATFORM</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="solutions.html">Solutions</a>
+      <span class="nav-dropdown"><a href="modules.html">Modules ▾</a><span class="dropdown-panel"><strong>All 17 modules</strong><a href="app/dashboard.html">Command Dashboard</a><a href="app/patients.html">Patients & UHID</a><a href="app/appointments.html">Appointments & OPD</a><a href="app/doctors.html">Doctors & Staff</a><a href="app/beds.html">Beds & Wards</a><a href="app/pharmacy.html">Pharmacy & Inventory</a><a href="app/billing.html">Billing & Insurance</a><a href="app/lab.html">Laboratory</a><a href="app/emergency.html">Emergency & Ambulance</a><a href="app/surgery.html">OT & Surgery</a><a href="app/blood-bank.html">Blood Bank</a><a href="app/insurance.html">Insurance Claims</a><a href="app/hr.html">HR & Payroll</a><a href="app/assets.html">Assets & Maintenance</a><a href="app/feedback.html">Feedback & Grievances</a><a href="app/reports.html">Reports & Analytics</a><a href="app/settings.html">Settings & Access</a></span></span>
+      <a href="pricing.html">Pricing</a>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" data-open-console="dashboard">Sign in</button>
+      <button class="btn btn-primary" data-open-console="dashboard">Open live demo <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="view active" id="view-contact">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Contact</p><h1>Book a hospital workflow demo.</h1><p>Tell us about your facility and the departments you want to digitise first.</p></div></div>
+  <section class="section wrap contact-grid">
+    <div class="contact-info">
+      <h2>What happens next?</h2>
+      <ol class="journey compact">
+        <li><b>01</b><div><strong>Workflow discussion</strong><span>We understand beds, departments and current software.</span></div></li>
+        <li><b>02</b><div><strong>Guided demo</strong><span>See the exact modules your team will use daily.</span></div></li>
+        <li><b>03</b><div><strong>Clear quotation</strong><span>Implementation, training, migration and monthly plan.</span></div></li>
+      </ol>
+      <div class="contact-card"><strong>Prefer to explore first?</strong><p>The live demo includes sample patients, beds, pharmacy, billing and reports.</p><button class="btn btn-primary" data-open-console="dashboard">Open live demo →</button></div>
+    </div>
+    <form class="enquiry-form" id="enquiryForm">
+      <h2>Request a demo</h2>
+      <label>Your name<input name="name" required placeholder="Full name"></label>
+      <label>Hospital / clinic name<input name="hospital" required placeholder="Facility name"></label>
+      <div class="form-row">
+        <label>Mobile number<input name="mobile" required inputmode="tel" pattern="[0-9+ -]{10,15}" placeholder="10-digit mobile"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@hospital.com"></label>
+      </div>
+      <div class="form-row">
+        <label>Facility type<select name="type"><option>Multi-speciality hospital</option><option>Clinic / polyclinic</option><option>Hospital chain</option><option>Diagnostic centre</option><option>Day-care centre</option></select></label>
+        <label>Bed strength<select name="beds"><option>Not applicable</option><option>1–50 beds</option><option>51–150 beds</option><option>151–300 beds</option><option>300+ beds</option></select></label>
+      </div>
+      <label>What do you want to manage first?<textarea name="message" rows="4" placeholder="Example: OPD, beds, pharmacy and billing"></textarea></label>
+      <button class="btn btn-primary full btn-lg" type="submit">Generate demo request →</button>
+      <p class="form-note">This static demo creates a reference on this device only. It does not send data to a server.</p>
+      <div class="form-success" id="enquirySuccess" hidden></div>
+    </form>
+  </section>
+</section>
+</main>
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <div class="footer-brand"><a class="brand light" href="index.html"><span class="brand-mark"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span><span class="brand-text">Medi<strong>Axis</strong><small>HOSPITAL PLATFORM</small></span></a><p>Complete hospital data management for modern care facilities.</p></div>
+    <div><h4>Solutions</h4><a href="solutions.html">Hospitals</a><a href="solutions.html">Clinics</a><a href="solutions.html">Hospital chains</a><a href="solutions.html">Diagnostic centres</a></div>
+    <div><h4>Modules</h4><a href="app/patients.html">Patients</a><a href="app/appointments.html">Appointments</a><a href="app/beds.html">Beds &amp; wards</a><a href="app/billing.html">Billing</a><a href="app/emergency.html">Emergency</a><a href="app/surgery.html">OT &amp; Surgery</a><a href="app/blood-bank.html">Blood Bank</a><a href="app/insurance.html">Insurance</a></div>
+    <div><h4>Company</h4><a href="pricing.html">Pricing</a><a href="resources.html">Resources</a><a href="contact.html">Book a demo</a><a href="app/dashboard.html">Live demo</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© <span id="year"></span> MediAxis. Demo website with sample data.</span><span>Privacy · Terms · Support</span></div>
+</footer>
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.MEDIAXIS_BASE="";</script>
+<script src="assets/js/core.js"></script>
+</body>
+</html>

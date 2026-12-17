@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediAxis — Complete Hospital Management Platform</title>
+<meta name="description" content="MediAxis helps hospitals manage patients, appointments, doctors, beds, pharmacy, billing, laboratory and reports from one complete platform.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f73'/%3E%3Cpath d='M18 46V18l14 18 14-18v28' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%232dd4bf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="utility-bar">
+  <div class="wrap utility-inner">
+    <span>Complete hospital operations · One connected platform</span>
+    <span class="utility-links"><a href="#" data-view-link="resources">Implementation guide</a><a href="#" data-view-link="contact">Talk to sales</a><span class="demo-pill">Live demo included</span></span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#" data-view-link="home" aria-label="MediAxis home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span>
+      <span class="brand-text">Medi<strong>Axis</strong><small>HOSPITAL PLATFORM</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#" data-view-link="solutions">Solutions</a>
+      <a href="#" data-view-link="modules">Modules</a>
+      <a href="#" data-view-link="pricing">Pricing</a>
+      <a href="#" data-view-link="resources">Resources</a>
+      <a href="#" data-view-link="contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" data-open-console="dashboard">Sign in</button>
+      <button class="btn btn-primary" data-open-console="dashboard">Open live demo <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="siteMain">
+<!-- ============================= HOME ============================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="hero-glow hero-glow-a"></div><div class="hero-glow hero-glow-b"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Hospital Management System</p>
+        <h1>Your hospital’s complete data. <em>One clear platform.</em></h1>
+        <p class="hero-lead">Patients, appointments, doctors, beds, pharmacy, billing, laboratory and management reports — connected in one fast, easy system built for busy hospitals.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-open-console="dashboard">Explore live demo →</button>
+          <button class="btn btn-outline btn-lg" data-view-link="modules">View all modules</button>
+        </div>
+        <div class="hero-proof">
+          <div><strong>10</strong><span>connected modules</span></div>
+          <div><strong>24×7</strong><span>operations visibility</span></div>
+          <div><strong>1</strong><span>patient record</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="MediAxis dashboard preview">
+        <div class="dash-card">
+          <div class="dash-head"><span class="dots"><i></i><i></i><i></i></span><strong>Hospital Command Centre</strong><span class="live-badge">● LIVE</span></div>
+          <div class="dash-kpis">
+            <div><small>Patients today</small><strong>248</strong><span class="up">▲ 12%</span></div>
+            <div><small>Beds occupied</small><strong>186<span>/240</span></strong><span>77.5% full</span></div>
+            <div><small>Revenue today</small><strong>₹4.86L</strong><span class="up">▲ 8.4%</span></div>
+          </div>
+          <div class="dash-chart">
+            <div class="chart-title"><strong>Patient flow</strong><span>Last 7 days</span></div>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Patient flow chart">
+              <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".38"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="#e2e8f0"><path d="M0 30H520M0 70H520M0 110H520"/></g>
+              <path d="M0 118 C55 105 75 72 120 82 S190 48 235 62 S315 28 360 44 S455 18 520 30 L520 150 L0 150Z" fill="url(#area)"/>
+              <path d="M0 118 C55 105 75 72 120 82 S190 48 235 62 S315 28 360 44 S455 18 520 30" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="360" cy="44" r="6" fill="#fff" stroke="#0d9488" stroke-width="4"/>
+            </svg>
+            <div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </div>
+          <div class="dash-rows">
+            <div><span class="avatar teal">AR</span><p><strong>Dr. Ananya Rao</strong><small>Cardiology · OPD Room 4</small></p><b class="status green">In clinic</b></div>
+            <div><span class="avatar blue">SK</span><p><strong>Suresh Kumar</strong><small>ICU Bed 12 · Admitted</small></p><b class="status amber">Review due</b></div>
+            <div><span class="avatar violet">PM</span><p><strong>Priya Menon</strong><small>Lab report ready</small></p><b class="status blue">Completed</b></div>
+          </div>
+        </div>
+        <div class="float-card float-bed"><span class="float-icon">▦</span><p><strong>54 beds available</strong><small>Across 8 wards</small></p></div>
+        <div class="float-card float-alert"><span class="float-icon warn">!</span><p><strong>Pharmacy alert</strong><small>6 items below reorder level</small></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-strip"><div class="wrap trust-inner">
+    <span>Built for</span><strong>Multi-speciality hospitals</strong><strong>Clinics &amp; polyclinics</strong><strong>Hospital chains</strong><strong>Diagnostic centres</strong><strong>Day-care centres</strong>
+  </div></div>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow dark"><span></span> Complete operations</p>
+      <h2>Every department. Every record. Connected.</h2>
+      <p>No more separate registers, spreadsheets and disconnected software. One patient journey flows through every department automatically.</p>
+    </div>
+    <div class="module-grid" id="homeModuleGrid"></div>
+    <div class="center-actions"><button class="btn btn-outline" data-view-link="modules">Explore every module →</button></div>
+  </section>
+
+  <section class="section alt-section">
+    <div class="wrap split-grid">
+      <div>
+        <p class="eyebrow dark"><span></span> Patient journey</p>
+        <h2>From first appointment to final bill — without re-entering data.</h2>
+        <p class="section-copy">Register once. The same verified patient record moves to consultation, admission, laboratory, pharmacy and billing, so your team spends less time searching and more time caring.</p>
+        <button class="btn btn-primary" data-open-console="patients">Try patient management →</button>
+      </div>
+      <ol class="journey">
+        <li><b>01</b><div><strong>Book &amp; register</strong><span>Appointment, UHID and visit details in seconds.</span></div></li>
+        <li><b>02</b><div><strong>Consult &amp; treat</strong><span>Doctor queue, history, diagnosis and orders together.</span></div></li>
+        <li><b>03</b><div><strong>Admit &amp; allocate</strong><span>Live ward and bed availability before admission.</span></div></li>
+        <li><b>04</b><div><strong>Test &amp; dispense</strong><span>Lab and pharmacy receive orders instantly.</span></div></li>
+        <li><b>05</b><div><strong>Bill &amp; discharge</strong><span>One consolidated bill with insurance tracking.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="eyebrow dark"><span></span> Solutions by facility</p>
+      <h2>Designed around how your facility actually works</h2>
+    </div>
+    <div class="solution-grid">
+      <article class="solution-card featured"><span class="sol-icon">✚</span><h3>Multi-speciality hospitals</h3><p>OPD, IPD, ICU, emergency, OT scheduling, pharmacy, lab, insurance and finance in one command centre.</p><ul><li>Multi-department patient flow</li><li>Ward, ICU &amp; bed control</li><li>Management analytics</li></ul><button data-view-link="solutions">View solution →</button></article>
+      <article class="solution-card"><span class="sol-icon">◎</span><h3>Clinics &amp; polyclinics</h3><p>Fast registration, doctor queues, prescriptions, follow-ups and billing without heavy software.</p><ul><li>Appointment &amp; queue board</li><li>Digital prescriptions</li><li>WhatsApp reminders*</li></ul><button data-view-link="solutions">View solution →</button></article>
+      <article class="solution-card"><span class="sol-icon">⬡</span><h3>Hospital chains</h3><p>Compare branches, standardise workflows and see group performance from a single dashboard.</p><ul><li>Branch-wise reports</li><li>Central price masters</li><li>Role-based access</li></ul><button data-view-link="solutions">View solution →</button></article>
+    </div>
+    <p class="fine-note">* Communication integrations can be connected during implementation.</p>
+  </section>
+
+  <section class="section dark-section">
+    <div class="wrap dark-grid">
+      <div>
+        <p class="eyebrow"><span></span> Control &amp; security</p>
+        <h2>Sensitive hospital data, protected by design.</h2>
+        <p>Give every team member exactly the access they need — reception, doctors, nurses, pharmacy, lab, billing and management each see their own workspace.</p>
+        <button class="btn btn-light" data-view-link="resources">Read implementation guide →</button>
+      </div>
+      <div class="security-grid">
+        <div><strong>Role-based access</strong><span>Department and user-level permissions.</span></div>
+        <div><strong>Audit history</strong><span>Know who created or changed a record.</span></div>
+        <div><strong>Secure backups</strong><span>Scheduled backup and recovery planning.</span></div>
+        <div><strong>Data export</strong><span>CSV and printable reports when you need them.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head"><p class="eyebrow dark"><span></span> Why MediAxis</p><h2>Less searching. Less duplication. Faster care.</h2></div>
+    <div class="benefit-grid">
+      <article><strong>40%</strong><h3>Less front-desk searching</h3><p>One searchable patient record across visits and departments.</p></article>
+      <article><strong>Live</strong><h3>Bed visibility</h3><p>Admissions teams see real availability before assigning a ward.</p></article>
+      <article><strong>Zero</strong><h3>Duplicate entry</h3><p>Orders and charges flow between departments automatically.</p></article>
+      <article><strong>Daily</strong><h3>Management clarity</h3><p>Revenue, occupancy, collections and alerts in one view.</p></article>
+    </div>
+    <div class="testimonial">
+      <p>“Our reception, ward and billing teams finally work from the same information. Bed status and pending reports are visible without calling three departments.”</p>
+      <div><span class="avatar teal">OH</span><p><strong>Operations Head</strong><small>Multi-speciality hospital · Demo testimonial</small></p></div>
+    </div>
+  </section>
+
+  <section class="section alt-section">
+    <div class="wrap faq-grid">
+      <div><p class="eyebrow dark"><span></span> Questions</p><h2>Before you choose a hospital platform</h2><p class="section-copy">Open the live demo and test the complete workflow with sample hospital data. No database or installation is needed for this demo.</p><button class="btn btn-primary" data-open-console="dashboard">Open demo console →</button></div>
+      <div class="faq-list" id="homeFaq"></div>
+    </div>
+  </section>
+
+  <section class="cta-band"><div class="wrap cta-inner"><div><h2>See your hospital running in one place.</h2><p>Explore patients, beds, billing, pharmacy and reports in the live demo.</p></div><button class="btn btn-light btn-lg" data-open-console="dashboard">Start demo →</button></div></section>
+</section>
+
+<!-- ============================= SOLUTIONS ============================= -->
+<section class="view" id="view-solutions">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Solutions</p><h1>One platform, shaped for every care facility.</h1><p>Start with the departments you need today and expand without changing systems as your hospital grows.</p></div></div>
+  <section class="section wrap">
+    <div class="solution-grid large">
+      <article class="solution-card featured"><span class="sol-icon">✚</span><h3>Hospitals</h3><p>Complete OPD-to-discharge operations for single and multi-speciality hospitals.</p><ul><li>Emergency, OPD &amp; IPD flow</li><li>ICU, ward &amp; bed management</li><li>Pharmacy, lab &amp; insurance</li><li>Finance and occupancy analytics</li></ul><button data-open-console="dashboard">Open hospital demo →</button></article>
+      <article class="solution-card"><span class="sol-icon">◎</span><h3>Clinics</h3><p>A lighter workspace for appointments, consultations, prescriptions and payments.</p><ul><li>Doctor-wise queues</li><li>Follow-up tracking</li><li>Prescription history</li><li>Daily collection reports</li></ul><button data-open-console="appointments">Try appointments →</button></article>
+      <article class="solution-card"><span class="sol-icon">⬡</span><h3>Chains &amp; groups</h3><p>Standardise data and compare performance across every branch.</p><ul><li>Branch dashboards</li><li>Central masters</li><li>Consolidated finance</li><li>Group-level permissions</li></ul><button data-open-console="reports">View reports →</button></article>
+      <article class="solution-card"><span class="sol-icon">⌬</span><h3>Diagnostic centres</h3><p>Manage test orders, sample status, report readiness and billing.</p><ul><li>Order tracking</li><li>Report status board</li><li>Referral tracking</li><li>Collection reports</li></ul><button data-open-console="lab">Try lab module →</button></article>
+      <article class="solution-card"><span class="sol-icon">♡</span><h3>Day-care centres</h3><p>Short-stay admissions, procedure scheduling and same-day discharge billing.</p><ul><li>Procedure calendar</li><li>Recovery beds</li><li>Package billing</li><li>Discharge checklist</li></ul><button data-open-console="beds">View beds →</button></article>
+      <article class="solution-card"><span class="sol-icon">⬢</span><h3>Pharmacy &amp; stores</h3><p>Control stock, expiry, reorder levels and department issues.</p><ul><li>Low-stock alerts</li><li>Batch &amp; expiry tracking</li><li>Purchase planning</li><li>Stock valuation</li></ul><button data-open-console="pharmacy">Try pharmacy →</button></article>
+    </div>
+  </section>
+  <section class="section alt-section"><div class="wrap">
+    <div class="section-head"><p class="eyebrow dark"><span></span> Compare</p><h2>Choose the operating scope you need</h2></div>
+    <div class="table-card"><table class="data-table compare-table"><thead><tr><th>Capability</th><th>Clinic</th><th>Hospital</th><th>Chain</th></tr></thead><tbody>
+      <tr><td>Patients &amp; appointments</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Beds, wards &amp; admissions</td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Pharmacy &amp; laboratory</td><td>Basic</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Insurance &amp; packages</td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Multi-branch analytics</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td>Central masters &amp; controls</td><td>—</td><td>Optional</td><td>✓</td></tr>
+    </tbody></table></div>
+  </div></section>
+</section>
+
+<!-- ============================= MODULES ============================= -->
+<section class="view" id="view-modules">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Modules</p><h1>Everything your hospital runs on.</h1><p>Each module works alone, but the real power comes when patient data flows between all of them.</p><button class="btn btn-light" data-open-console="dashboard">Open complete demo →</button></div></div>
+  <section class="section wrap"><div class="module-detail-grid" id="moduleDetailGrid"></div></section>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section class="view" id="view-pricing">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Pricing</p><h1>Clear plans for growing facilities.</h1><p>Indicative pricing for planning. Final quotation depends on beds, users, branches, migration and integrations.</p></div></div>
+  <section class="section wrap">
+    <div class="pricing-grid">
+      <article class="price-card"><h3>Clinic</h3><p>For clinics and small polyclinics</p><div class="price">₹4,999<small>/month</small></div><ul><li>Patients &amp; appointments</li><li>Doctor queues</li><li>Billing &amp; receipts</li><li>Basic reports</li><li>Email support</li></ul><button class="btn btn-outline full" data-view-link="contact">Request quotation</button></article>
+      <article class="price-card featured"><span class="popular">Most popular</span><h3>Hospital</h3><p>For complete hospital operations</p><div class="price">₹14,999<small>/month</small></div><ul><li>All clinic features</li><li>Beds, wards &amp; admissions</li><li>Pharmacy &amp; laboratory</li><li>Insurance &amp; packages</li><li>Management analytics</li><li>Priority support</li></ul><button class="btn btn-primary full" data-view-link="contact">Request quotation</button></article>
+      <article class="price-card"><h3>Chain</h3><p>For groups and multi-branch care</p><div class="price">Custom</div><ul><li>All hospital features</li><li>Multi-branch dashboard</li><li>Central masters</li><li>Custom integrations</li><li>Dedicated success manager</li></ul><button class="btn btn-outline full" data-view-link="contact">Talk to sales</button></article>
+    </div>
+    <div class="addon-grid">
+      <div><strong>Implementation</strong><span>Department setup, masters, user roles and go-live support.</span></div>
+      <div><strong>Data migration</strong><span>Patient, doctor, price and opening-stock import assistance.</span></div>
+      <div><strong>Training</strong><span>Role-wise training for reception, clinical and finance teams.</span></div>
+      <div><strong>Integrations</strong><span>Payments, messaging, lab machines and accounting connections.</span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================= RESOURCES ============================= -->
+<section class="view" id="view-resources">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Resources &amp; support</p><h1>Plan, implement and run with confidence.</h1><p>Practical guidance for hospital owners, administrators and department heads.</p></div></div>
+  <section class="section wrap">
+    <div class="resource-grid">
+      <article><span>Guide</span><h3>Hospital digitisation checklist</h3><p>Departments, masters, users and data to prepare before go-live.</p><button data-resource="checklist">Read checklist →</button></article>
+      <article><span>Operations</span><h3>Reducing OPD waiting time</h3><p>Queue design, doctor schedules and front-desk workflows that work.</p><button data-resource="opd">Read guide →</button></article>
+      <article><span>Finance</span><h3>Daily collections control</h3><p>Reconcile cash, card, UPI, insurance and pending balances daily.</p><button data-resource="finance">Read guide →</button></article>
+      <article><span>Security</span><h3>Access control basics</h3><p>Role design, audit trails and backup practices for patient data.</p><button data-resource="security">Read guide →</button></article>
+    </div>
+    <div class="section-head left"><p class="eyebrow dark"><span></span> Implementation</p><h2>A practical go-live path</h2></div>
+    <ol class="timeline">
+      <li><b>Week 1</b><strong>Discovery</strong><span>Departments, workflows, beds, price masters and reports.</span></li>
+      <li><b>Week 2</b><strong>Configuration</strong><span>Users, roles, doctors, wards, services and templates.</span></li>
+      <li><b>Week 3</b><strong>Training</strong><span>Role-wise practice with real hospital scenarios.</span></li>
+      <li><b>Week 4</b><strong>Go-live</strong><span>Parallel support, issue desk and management review.</span></li>
+    </ol>
+  </section>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section class="view" id="view-contact">
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><span></span> Contact</p><h1>Book a hospital workflow demo.</h1><p>Tell us about your facility and the departments you want to digitise first.</p></div></div>
+  <section class="section wrap contact-grid">
+    <div class="contact-info">
+      <h2>What happens next?</h2>
+      <ol class="journey compact">
+        <li><b>01</b><div><strong>Workflow discussion</strong><span>We understand beds, departments and current software.</span></div></li>
+        <li><b>02</b><div><strong>Guided demo</strong><span>See the exact modules your team will use daily.</span></div></li>
+        <li><b>03</b><div><strong>Clear quotation</strong><span>Implementation, training, migration and monthly plan.</span></div></li>
+      </ol>
+      <div class="contact-card"><strong>Prefer to explore first?</strong><p>The live demo includes sample patients, beds, pharmacy, billing and reports.</p><button class="btn btn-primary" data-open-console="dashboard">Open live demo →</button></div>
+    </div>
+    <form class="enquiry-form" id="enquiryForm">
+      <h2>Request a demo</h2>
+      <label>Your name<input name="name" required placeholder="Full name"></label>
+      <label>Hospital / clinic name<input name="hospital" required placeholder="Facility name"></label>
+      <div class="form-row">
+        <label>Mobile number<input name="mobile" required inputmode="tel" pattern="[0-9+ -]{10,15}" placeholder="10-digit mobile"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@hospital.com"></label>
+      </div>
+      <div class="form-row">
+        <label>Facility type<select name="type"><option>Multi-speciality hospital</option><option>Clinic / polyclinic</option><option>Hospital chain</option><option>Diagnostic centre</option><option>Day-care centre</option></select></label>
+        <label>Bed strength<select name="beds"><option>Not applicable</option><option>1–50 beds</option><option>51–150 beds</option><option>151–300 beds</option><option>300+ beds</option></select></label>
+      </div>
+      <label>What do you want to manage first?<textarea name="message" rows="4" placeholder="Example: OPD, beds, pharmacy and billing"></textarea></label>
+      <button class="btn btn-primary full btn-lg" type="submit">Generate demo request →</button>
+      <p class="form-note">This static demo creates a reference on this device only. It does not send data to a server.</p>
+      <div class="form-success" id="enquirySuccess" hidden></div>
+    </form>
+  </section>
+</section>
+
+<!-- ============================= CONSOLE ============================= -->
+<section class="view console-view" id="view-console">
+  <div class="console-shell">
+    <aside class="console-sidebar">
+      <div class="console-brand"><span class="brand-mark small"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span><div><strong>MediAxis</strong><small>City Care Hospital</small></div></div>
+      <nav class="console-nav" id="consoleNav" aria-label="Hospital modules"></nav>
+      <div class="sidebar-card"><strong>Demo workspace</strong><span>Sample data is saved only in this browser. No database is connected.</span><button id="resetDemoBtn">Reset sample data</button></div>
+      <button class="back-site" data-view-link="home">← Back to website</button>
+    </aside>
+    <div class="console-main">
+      <div class="console-topbar">
+        <div><p id="consoleDate"></p><h2 id="consoleTitle">Dashboard</h2></div>
+        <div class="console-tools">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search patient, UHID, mobile…"></label>
+          <button class="icon-btn" id="printBtn" title="Print current report" aria-label="Print current report">⎙</button>
+          <span class="admin-chip"><span class="avatar teal">AD</span><span><strong>Admin</strong><small>Hospital manager</small></span></span>
+        </div>
+      </div>
+      <div id="consoleContent"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap footer-grid">
+    <div class="footer-brand"><a class="brand light" href="#" data-view-link="home"><span class="brand-mark"><svg viewBox="0 0 64 64"><path d="M14 50V14l18 24 18-24v36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="5" fill="#2dd4bf"/></svg></span><span class="brand-text">Medi<strong>Axis</strong><small>HOSPITAL PLATFORM</small></span></a><p>Complete hospital data management for modern care facilities.</p></div>
+    <div><h4>Solutions</h4><a href="#" data-view-link="solutions">Hospitals</a><a href="#" data-view-link="solutions">Clinics</a><a href="#" data-view-link="solutions">Hospital chains</a><a href="#" data-view-link="solutions">Diagnostic centres</a></div>
+    <div><h4>Modules</h4><a href="#" data-open-console="patients">Patients</a><a href="#" data-open-console="appointments">Appointments</a><a href="#" data-open-console="beds">Beds &amp; wards</a><a href="#" data-open-console="billing">Billing</a></div>
+    <div><h4>Company</h4><a href="#" data-view-link="pricing">Pricing</a><a href="#" data-view-link="resources">Resources</a><a href="#" data-view-link="contact">Book a demo</a><a href="#" data-open-console="dashboard">Live demo</a></div>
+  </div>
+  <div class="wrap footer-bottom"><span>© <span id="year"></span> MediAxis. Demo website with sample data.</span><span>Privacy · Terms · Support</span></div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

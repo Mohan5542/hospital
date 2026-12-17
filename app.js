@@ -18,6 +18,13 @@ const MODULES = [
   {id:"pharmacy",icon:"⬢",title:"Pharmacy & Inventory",desc:"Medicine stock, reorder alerts and stock valuation.",features:["Stock control","Low-stock alerts","Expiry tracking","Stock value"]},
   {id:"billing",icon:"₹",title:"Billing & Insurance",desc:"Invoices, collections, pending balances and payer tracking.",features:["Patient invoices","Payment status","Insurance claims","Daily collections"]},
   {id:"lab",icon:"⌬",title:"Laboratory",desc:"Test orders from sample collection to report readiness.",features:["Order tracking","Sample status","Report readiness","Department load"]},
+  {id:"emergency",icon:"◉",title:"Emergency & Ambulance",desc:"Triage, emergency cases and ambulance fleet tracking.",features:["Triage board","Ambulance status","Case tracking","Arrival log"]},
+  {id:"surgery",icon:"✂",title:"OT & Surgery",desc:"Operation theatre scheduling, surgeons and procedure status.",features:["OT calendar","Surgeon schedule","Procedure status","Anaesthesia tracking"]},
+  {id:"bloodbank",icon:"◆",title:"Blood Bank",desc:"Blood group stock, requests and issue control.",features:["Group-wise stock","Blood requests","Issue tracking","Low-stock alerts"]},
+  {id:"insurance",icon:"▣",title:"Insurance Claims",desc:"TPA and scheme claims from submission to settlement.",features:["Claim tracking","Approval status","Approved amount","Settlement view"]},
+  {id:"hr",icon:"◐",title:"HR & Payroll",desc:"Staff roster, shifts, attendance and payroll summary.",features:["Duty roster","Attendance","Shift planning","Payroll totals"]},
+  {id:"assets",icon:"⚒",title:"Assets & Maintenance",desc:"Medical equipment, AMC dates and service status.",features:["Equipment register","AMC reminders","Service status","Asset value"]},
+  {id:"feedback",icon:"★",title:"Feedback & Grievances",desc:"Patient ratings, complaints and resolution tracking.",features:["Patient ratings","Complaint log","Resolution status","Service quality"]},
   {id:"reports",icon:"↗",title:"Reports & Analytics",desc:"Management reports with CSV export and print support.",features:["Revenue reports","Occupancy reports","CSV export","Printable summaries"]},
   {id:"settings",icon:"⚙",title:"Settings & Access",desc:"Hospital profile, departments, roles and demo controls.",features:["Hospital profile","Departments","Role access","Data controls"]}
 ];
@@ -107,15 +114,79 @@ function seedData(){
     {id:"LAB-7007",patientId:"P1010",test:"Pure Tone Audiometry",department:"ENT Diagnostics",priority:"Routine",status:"Ordered",ordered:dateOffset(0)},
     {id:"LAB-7008",patientId:"P1003",test:"X-Ray Knee AP/Lateral",department:"Radiology",priority:"Routine",status:"Completed",ordered:dateOffset(-2)}
   ];
-  return {patients,appointments,doctors,beds,inventory,invoices,labs};
+  const emergencyCases = [
+    {id:"EMG-301",patientId:"P1005",complaint:"Road traffic accident — head injury observation",triage:"Critical",arrival:"08:12",status:"In treatment",ambulance:"AMB-01"},
+    {id:"EMG-302",patientId:"P1001",complaint:"Severe chest pain, ECG changes",triage:"Critical",arrival:"07:40",status:"Admitted",ambulance:"AMB-02"},
+    {id:"EMG-303",patientId:"P1010",complaint:"High fever with breathing difficulty",triage:"Urgent",arrival:"09:05",status:"Observation",ambulance:"Walk-in"},
+    {id:"EMG-304",patientId:"P1008",complaint:"Minor cut, dressing done",triage:"Stable",arrival:"06:30",status:"Discharged",ambulance:"Walk-in"}
+  ];
+  const ambulances = [
+    {id:"AMB-01",number:"AP 31 AB 1001",type:"Advanced Life Support",status:"On trip",driver:"K. Srinivas",location:"Emergency bay"},
+    {id:"AMB-02",number:"AP 31 AB 1002",type:"Basic Life Support",status:"Available",driver:"P. Raju",location:"Main gate"},
+    {id:"AMB-03",number:"AP 31 AB 1003",type:"Patient Transport",status:"Available",driver:"M. Anil",location:"Parking B"},
+    {id:"AMB-04",number:"AP 31 AB 1004",type:"Advanced Life Support",status:"Maintenance",driver:"—",location:"Service centre"}
+  ];
+  const surgeries = [
+    {id:"OT-801",patientId:"P1003",procedure:"Total Knee Replacement",surgeon:"Dr. Vikram Shah",ot:"OT-1",date:dateOffset(0),time:"09:00",status:"In OT",anaesthesia:"Spinal"},
+    {id:"OT-802",patientId:"P1006",procedure:"Craniotomy — tumour excision",surgeon:"Dr. Arjun Malhotra",ot:"OT-2",date:dateOffset(1),time:"08:30",status:"Scheduled",anaesthesia:"General"},
+    {id:"OT-803",patientId:"P1002",procedure:"Laparoscopic ovarian cystectomy",surgeon:"Dr. Kavya Reddy",ot:"OT-1",date:dateOffset(1),time:"13:00",status:"Scheduled",anaesthesia:"General"},
+    {id:"OT-804",patientId:"P1009",procedure:"AV Fistula creation",surgeon:"Dr. Rohit Nair",ot:"OT-3",date:dateOffset(-1),time:"11:00",status:"Completed",anaesthesia:"Local"},
+    {id:"OT-805",patientId:"P1001",procedure:"Coronary angiography",surgeon:"Dr. Ananya Rao",ot:"Cath Lab",date:dateOffset(2),time:"10:00",status:"Scheduled",anaesthesia:"Local"}
+  ];
+  const bloodStock = [
+    {group:"A+",units:18},{group:"A-",units:4},{group:"B+",units:22},{group:"B-",units:3},
+    {group:"AB+",units:9},{group:"AB-",units:2},{group:"O+",units:26},{group:"O-",units:6}
+  ];
+  const bloodRequests = [
+    {id:"BLD-401",patientId:"P1003",group:"A+",units:2,department:"Orthopaedics",status:"Issued",date:dateOffset(0)},
+    {id:"BLD-402",patientId:"P1006",group:"B-",units:2,department:"Neurology",status:"Approved",date:dateOffset(0)},
+    {id:"BLD-403",patientId:"P1005",group:"O-",units:3,department:"Emergency",status:"Requested",date:dateOffset(0)},
+    {id:"BLD-404",patientId:"P1002",group:"O+",units:1,department:"Gynaecology",status:"Requested",date:dateOffset(1)}
+  ];
+  const claims = [
+    {id:"CLM-6001",patientId:"P1001",insurer:"Star Health",policy:"SH-88213",amount:68400,approved:52000,status:"Under review",date:dateOffset(0)},
+    {id:"CLM-6002",patientId:"P1003",insurer:"HDFC Ergo",policy:"HE-44190",amount:118000,approved:118000,status:"Settled",date:dateOffset(-3)},
+    {id:"CLM-6003",patientId:"P1006",insurer:"Niva Bupa",policy:"NB-73012",amount:42750,approved:0,status:"Submitted",date:dateOffset(-1)},
+    {id:"CLM-6004",patientId:"P1009",insurer:"Arogyasri",policy:"AS-11934",amount:3200,approved:3200,status:"Approved",date:dateOffset(0)}
+  ];
+  const employees = [
+    {id:"EMP01",name:"Sister Mary Thomas",role:"Head Nurse",department:"Nursing",shift:"Morning",attendance:"Present",salary:42000},
+    {id:"EMP02",name:"Ravi Prasad",role:"Pharmacist",department:"Pharmacy",shift:"Morning",attendance:"Present",salary:38000},
+    {id:"EMP03",name:"Deepika Rani",role:"Lab Technician",department:"Laboratory",shift:"Evening",attendance:"Present",salary:32000},
+    {id:"EMP04",name:"Arun Kumar",role:"Receptionist",department:"Front Office",shift:"Morning",attendance:"Present",salary:26000},
+    {id:"EMP05",name:"Sneha Latha",role:"Staff Nurse",department:"ICU",shift:"Night",attendance:"On leave",salary:36000},
+    {id:"EMP06",name:"Imran Shaik",role:"Billing Executive",department:"Finance",shift:"Evening",attendance:"Present",salary:30000},
+    {id:"EMP07",name:"Kavitha M",role:"Radiographer",department:"Radiology",shift:"Morning",attendance:"Absent",salary:34000},
+    {id:"EMP08",name:"Surya Teja",role:"OT Technician",department:"Operation Theatre",shift:"Morning",attendance:"Present",salary:33000}
+  ];
+  const assets = [
+    {id:"AST-101",name:"GE CT Scanner 64-Slice",category:"Radiology",location:"Radiology Block",status:"Working",amc:dateOffset(140),value:18500000},
+    {id:"AST-102",name:"Philips Patient Monitor x12",category:"ICU Equipment",location:"ICU",status:"Working",amc:dateOffset(60),value:3600000},
+    {id:"AST-103",name:"Drager Anaesthesia Workstation",category:"OT Equipment",location:"OT-1",status:"Maintenance due",amc:dateOffset(12),value:4200000},
+    {id:"AST-104",name:"Siemens Ultrasound Machine",category:"Radiology",location:"OPD Block",status:"Working",amc:dateOffset(210),value:2800000},
+    {id:"AST-105",name:"Central Oxygen Plant",category:"Utility",location:"Plant Room",status:"Working",amc:dateOffset(95),value:1500000},
+    {id:"AST-106",name:"Haematology Analyser",category:"Laboratory",location:"Lab",status:"Under repair",amc:dateOffset(-5),value:1900000}
+  ];
+  const feedback = [
+    {id:"FB-201",patientId:"P1002",rating:5,category:"Doctor care",message:"Doctor explained everything clearly. Very satisfied.",status:"Resolved",date:dateOffset(0)},
+    {id:"FB-202",patientId:"P1004",rating:3,category:"Waiting time",message:"OPD waiting was more than one hour.",status:"Open",date:dateOffset(0)},
+    {id:"FB-203",patientId:"P1008",rating:4,category:"Cleanliness",message:"Rooms and washrooms were clean and well maintained.",status:"Resolved",date:dateOffset(-2)},
+    {id:"FB-204",patientId:"P1003",rating:2,category:"Billing",message:"Insurance approval took too long at discharge.",status:"Open",date:dateOffset(-1)}
+  ];
+  return {patients,appointments,doctors,beds,inventory,invoices,labs,emergencyCases,ambulances,surgeries,bloodStock,bloodRequests,claims,employees,assets,feedback};
 }
 
 const STORAGE_KEY = "mediaxis-hospital-demo-v1";
 let state;
 try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || seedData(); }
 catch(e){ state = seedData(); }
+/* Merge in any modules added after a browser saved older demo data. */
+(function ensureState(){
+  const fresh = seedData();
+  Object.keys(fresh).forEach(k=>{ if(!Array.isArray(state[k])) state[k]=fresh[k]; });
+})();
 let activeModule = "dashboard";
-let filters = {patients:"",patientStatus:"All",appointments:"",appointmentStatus:"All",pharmacy:"",billing:"",billingStatus:"All",lab:"",labStatus:"All",doctors:""};
+let filters = {patients:"",patientStatus:"All",appointments:"",appointmentStatus:"All",pharmacy:"",billing:"",billingStatus:"All",lab:"",labStatus:"All",doctors:"",emergency:"",surgery:"",blood:"",claims:"",claimStatus:"All",hr:"",assets:"",feedback:""};
 
 function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
 function patientById(id){ return state.patients.find(p=>p.id===id); }
@@ -123,10 +194,10 @@ function patientName(id){ const p=patientById(id); return p ? p.name : "Unknown 
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove("show"),3200); }
 function statusClass(s){
   s=String(s).toLowerCase();
-  if(["paid","completed","report ready","available","in clinic","on duty","discharged"].includes(s)) return "green";
-  if(["pending","waiting","partially paid","occupied","processing","sample collected","ward rounds","on call"].includes(s)) return "amber";
-  if(["critical","urgent"].includes(s)) return "red";
-  if(["admitted","checked-in","booked","claim submitted","in ot"].includes(s)) return "blue";
+  if(["paid","completed","report ready","available","in clinic","on duty","discharged","approved","settled","resolved","issued","working","present","stable"].includes(s)) return "green";
+  if(["pending","waiting","partially paid","occupied","processing","sample collected","ward rounds","on call","under review","open","requested","observation","on trip","maintenance due","on leave","routine"].includes(s)) return "amber";
+  if(["critical","urgent","rejected","under repair","absent"].includes(s)) return "red";
+  if(["admitted","checked-in","booked","claim submitted","in ot","scheduled","submitted","in treatment"].includes(s)) return "blue";
   if(["opd","ordered"].includes(s)) return "teal";
   return "grey";
 }
@@ -167,7 +238,13 @@ function openConsole(moduleId){
 /* ===== Console shell ===== */
 function lowStock(){ return state.inventory.filter(i=>i.stock<=i.reorder); }
 function renderConsoleNav(){
-  const badges = {pharmacy:lowStock().length, lab:state.labs.filter(l=>["Ordered","Processing"].includes(l.status)).length, billing:state.invoices.filter(i=>i.amount>i.paid).length};
+  const badges = {pharmacy:lowStock().length, lab:state.labs.filter(l=>["Ordered","Processing"].includes(l.status)).length, billing:state.invoices.filter(i=>i.amount>i.paid).length,
+    emergency:state.emergencyCases.filter(c=>["In treatment","Observation"].includes(c.status)).length,
+    surgery:state.surgeries.filter(s=>s.date===dateOffset(0)&&s.status!=="Completed").length,
+    bloodbank:state.bloodRequests.filter(r=>r.status==="Requested").length,
+    insurance:state.claims.filter(c=>["Submitted","Under review"].includes(c.status)).length,
+    assets:state.assets.filter(a=>a.status!=="Working").length,
+    feedback:state.feedback.filter(f=>f.status==="Open").length};
   $("#consoleNav").innerHTML = MODULES.map(m=>`
     <button class="${activeModule===m.id?"active":""}" data-module="${m.id}"><span>${m.icon}</span>${m.title.split(" &")[0]}${badges[m.id]?`<em>${badges[m.id]}</em>`:""}</button>`).join("");
   $$("#consoleNav button").forEach(b=>b.addEventListener("click",()=>{ activeModule=b.dataset.module; renderConsole(); }));
@@ -177,7 +254,7 @@ function renderConsoleNav(){
 }
 function renderConsole(){
   renderConsoleNav();
-  const renders = {dashboard:renderDashboard,patients:renderPatients,appointments:renderAppointments,doctors:renderDoctors,beds:renderBeds,pharmacy:renderPharmacy,billing:renderBilling,lab:renderLab,reports:renderReports,settings:renderSettings};
+  const renders = {dashboard:renderDashboard,patients:renderPatients,appointments:renderAppointments,doctors:renderDoctors,beds:renderBeds,pharmacy:renderPharmacy,billing:renderBilling,lab:renderLab,emergency:renderEmergency,surgery:renderSurgery,bloodbank:renderBloodBank,insurance:renderInsurance,hr:renderHR,assets:renderAssets,feedback:renderFeedback,reports:renderReports,settings:renderSettings};
   $("#consoleContent").innerHTML = (renders[activeModule]||renderDashboard)();
   bindConsoleEvents();
 }
@@ -231,6 +308,8 @@ function renderDashboard(){
         <div class="alert-row"><b>⬢</b><p><strong>${lowStock().length} pharmacy items below reorder level</strong><span>${lowStock().slice(0,3).map(i=>esc(i.name)).join(", ")||"Stock levels are healthy."}</span></p></div>
         <div class="alert-row blue"><b>⌬</b><p><strong>${state.labs.filter(l=>l.status==="Report ready").length} lab reports ready</strong><span>Share reports with treating doctors.</span></p></div>
         <div class="alert-row"><b>₹</b><p><strong>${money(pending)} pending collections</strong><span>${state.invoices.filter(i=>i.amount>i.paid).length} invoices need follow-up.</span></p></div>
+        <div class="alert-row blue"><b>✂</b><p><strong>${state.surgeries.filter(s=>s.date===dateOffset(0)).length} surgeries today</strong><span>${state.surgeries.filter(s=>s.status==="In OT").length} currently in OT · ${state.ambulances.filter(a=>a.status==="Available").length} ambulances available.</span></p></div>
+        <div class="alert-row"><b>◆</b><p><strong>${state.bloodRequests.filter(r=>r.status==="Requested").length} blood requests waiting</strong><span>${state.claims.filter(c=>["Submitted","Under review"].includes(c.status)).length} insurance claims in process · ${state.feedback.filter(f=>f.status==="Open").length} open feedback items.</span></p></div>
       </div>
     </section>
   </div>
@@ -461,6 +540,11 @@ function renderReports(){
       <tr><td>Laboratory</td><td>${state.labs.filter(l=>l.status==="Report ready").length} reports ready</td><td>${badge("Report ready")}</td></tr>
       <tr><td>Pharmacy</td><td>${lowStock().length} low-stock items</td><td>${lowStock().length?badge("Pending"):badge("Completed")}</td></tr>
       <tr><td>Finance</td><td>${money(total-collected)} pending collections</td><td>${total>collected?badge("Partially paid"):badge("Paid")}</td></tr>
+      <tr><td>Emergency</td><td>${state.emergencyCases.filter(c=>["In treatment","Observation"].includes(c.status)).length} active cases, ${state.ambulances.filter(a=>a.status==="Available").length} ambulances available</td><td>${badge("In treatment")}</td></tr>
+      <tr><td>Surgery</td><td>${state.surgeries.filter(s=>s.date===dateOffset(0)).length} procedures today</td><td>${badge("Scheduled")}</td></tr>
+      <tr><td>Blood Bank</td><td>${state.bloodStock.reduce((s,b)=>s+b.units,0)} units in stock</td><td>${state.bloodStock.some(b=>b.units<=5)?badge("Pending"):badge("Completed")}</td></tr>
+      <tr><td>Insurance</td><td>${money(state.claims.reduce((s,c)=>s+c.approved,0))} approved of ${money(state.claims.reduce((s,c)=>s+c.amount,0))} claimed</td><td>${badge("Under review")}</td></tr>
+      <tr><td>Patient feedback</td><td>${state.feedback.filter(f=>f.status==="Open").length} open items</td><td>${state.feedback.some(f=>f.status==="Open")?badge("Open"):badge("Resolved")}</td></tr>
     </tbody></table></div>
   </section>`;
 }
@@ -489,6 +573,173 @@ function renderSettings(){
     <div class="toolbar"><button class="btn btn-soft" data-action="export-patients">Export patients</button>
     <button class="btn btn-danger" data-action="reset-demo">Reset sample data</button></div>
   </section>`;
+}
+
+function renderEmergency(){
+  const q=filters.emergency.toLowerCase();
+  const rows=state.emergencyCases.filter(c=>!q||[c.id,c.complaint,c.triage,c.status,patientName(c.patientId)].join(" ").toLowerCase().includes(q));
+  return `
+  <div class="kpi-grid">
+    ${kpi("Active cases",state.emergencyCases.filter(c=>["In treatment","Observation"].includes(c.status)).length,"In emergency now")}
+    ${kpi("Critical triage",state.emergencyCases.filter(c=>c.triage==="Critical").length,"Immediate attention","amber")}
+    ${kpi("Ambulances available",state.ambulances.filter(a=>a.status==="Available").length,"Ready to dispatch","blue")}
+    ${kpi("On trip",state.ambulances.filter(a=>a.status==="On trip").length,"Currently deployed","violet")}
+  </div>
+  ${toolbarHTML("emergency","Search case, patient, complaint…","add-emergency","New emergency case")}
+  <section class="panel" style="padding:6px;margin-bottom:18px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Case / Patient</th><th>Complaint</th><th>Triage</th><th>Arrival</th><th>Ambulance</th><th>Status</th></tr></thead>
+    <tbody>${rows.map((c,i)=>`<tr>
+      <td><div class="person-cell">${avatar(patientName(c.patientId),i)}<div><strong>${esc(patientName(c.patientId))}</strong><small>${esc(c.id)}</small></div></div></td>
+      <td>${esc(c.complaint)}</td><td>${badge(c.triage)}</td><td>${esc(c.arrival)}</td><td>${esc(c.ambulance)}</td>
+      <td><select class="filter-select" style="min-width:145px" data-status-change="emergency" data-id="${c.id}">
+        ${["In treatment","Observation","Admitted","Discharged"].map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
+    </tr>`).join("")||`<tr><td colspan="6"><div class="empty-state"><strong>No emergency cases found</strong>Add a case to start triage tracking.</div></td></tr>`}</tbody>
+  </table></div></section>
+  <section class="panel"><div class="panel-head"><div><h3>Ambulance fleet</h3><p>Dispatch status and drivers</p></div></div>
+    <div class="doctor-grid">${state.ambulances.map(a=>`
+      <article class="doctor-card"><div class="doctor-top"><span class="module-icon" style="margin:0">◉</span><div><h3>${esc(a.id)}</h3><p>${esc(a.number)} · ${esc(a.type)}</p></div><span style="margin-left:auto">${badge(a.status)}</span></div>
+      <div class="doctor-meta"><div><small>Driver</small><strong>${esc(a.driver)}</strong></div><div><small>Location</small><strong>${esc(a.location)}</strong></div></div>
+      ${a.status!=="Maintenance"?`<div class="row-actions"><button data-action="ambulance-toggle" data-id="${a.id}">${a.status==="Available"?"Dispatch ambulance":"Mark available"}</button></div>`:'<span style="color:var(--muted)">In service centre</span>'}
+      </article>`).join("")}</div>
+  </section>`;
+}
+
+function renderSurgery(){
+  const q=filters.surgery.toLowerCase();
+  const rows=state.surgeries.filter(s=>!q||[s.id,s.procedure,s.surgeon,s.ot,s.status,patientName(s.patientId)].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  return `
+  <div class="kpi-grid">
+    ${kpi("Surgeries today",state.surgeries.filter(s=>s.date===dateOffset(0)).length,"OT schedule")}
+    ${kpi("In OT now",state.surgeries.filter(s=>s.status==="In OT").length,"Procedures running","amber")}
+    ${kpi("Scheduled",state.surgeries.filter(s=>s.status==="Scheduled").length,"Upcoming procedures","blue")}
+    ${kpi("Completed",state.surgeries.filter(s=>s.status==="Completed").length,"Finished procedures","violet")}
+  </div>
+  ${toolbarHTML("surgery","Search procedure, surgeon, OT…","add-surgery","Schedule surgery")}
+  <section class="panel" style="padding:6px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Patient / Procedure</th><th>Surgeon</th><th>Theatre</th><th>Date & time</th><th>Anaesthesia</th><th>Status</th></tr></thead>
+    <tbody>${rows.map((s,i)=>`<tr>
+      <td><div class="person-cell">${avatar(patientName(s.patientId),i)}<div><strong>${esc(s.procedure)}</strong><small>${esc(patientName(s.patientId))} · ${esc(s.id)}</small></div></div></td>
+      <td>${esc(s.surgeon)}</td><td><strong>${esc(s.ot)}</strong></td><td>${fmtDate(s.date)}<br><small style="color:var(--muted)">${esc(s.time)}</small></td><td>${esc(s.anaesthesia)}</td>
+      <td><select class="filter-select" style="min-width:135px" data-status-change="surgery" data-id="${s.id}">
+        ${["Scheduled","In OT","Completed","Postponed"].map(x=>`<option ${s.status===x?"selected":""}>${x}</option>`).join("")}</select></td>
+    </tr>`).join("")||`<tr><td colspan="6"><div class="empty-state"><strong>No surgeries found</strong>Schedule a procedure to fill the OT calendar.</div></td></tr>`}</tbody>
+  </table></div></section>`;
+}
+
+function renderBloodBank(){
+  const q=filters.blood.toLowerCase();
+  const rows=state.bloodRequests.filter(r=>!q||[r.id,r.group,r.department,r.status,patientName(r.patientId)].join(" ").toLowerCase().includes(q));
+  const totalUnits=state.bloodStock.reduce((s,b)=>s+b.units,0);
+  return `
+  <div class="kpi-grid">
+    ${kpi("Total units",totalUnits,"All blood groups")}
+    ${kpi("Low groups",state.bloodStock.filter(b=>b.units<=5).length,"5 units or less","amber")}
+    ${kpi("Pending requests",state.bloodRequests.filter(r=>r.status==="Requested").length,"Awaiting approval","blue")}
+    ${kpi("Issued",state.bloodRequests.filter(r=>r.status==="Issued").length,"Units released to wards","violet")}
+  </div>
+  <div class="blood-grid">${state.bloodStock.map(b=>`
+    <article class="blood-card ${b.units<=5?"low":""}"><strong>${esc(b.group)}</strong><span>${b.units} units</span><small>${b.units<=5?"Low stock — arrange donors":"Stock healthy"}</small></article>`).join("")}
+  </div>
+  ${toolbarHTML("blood","Search request, patient, group…","add-blood-request","New blood request")}
+  <section class="panel" style="padding:6px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Request / Patient</th><th>Group</th><th>Units</th><th>Department</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr>
+      <td><div class="person-cell">${avatar(patientName(r.patientId),i)}<div><strong>${esc(patientName(r.patientId))}</strong><small>${esc(r.id)}</small></div></div></td>
+      <td><strong>${esc(r.group)}</strong></td><td>${r.units}</td><td>${esc(r.department)}</td><td>${fmtDate(r.date)}</td><td>${badge(r.status)}</td>
+      <td>${["Requested","Approved"].includes(r.status)?`<button class="btn btn-primary btn-sm" data-action="blood-issue" data-id="${r.id}">Issue blood</button>`:'<span style="color:var(--muted)">Done</span>'}</td>
+    </tr>`).join("")||`<tr><td colspan="7"><div class="empty-state"><strong>No blood requests found</strong>Create a request for a patient.</div></td></tr>`}</tbody>
+  </table></div></section>`;
+}
+
+function renderInsurance(){
+  const q=filters.claims.toLowerCase();
+  const rows=state.claims.filter(c=>(filters.claimStatus==="All"||c.status===filters.claimStatus)&&(!q||[c.id,c.insurer,c.policy,patientName(c.patientId)].join(" ").toLowerCase().includes(q)));
+  const claimed=state.claims.reduce((s,c)=>s+c.amount,0), approved=state.claims.reduce((s,c)=>s+c.approved,0);
+  return `
+  <div class="kpi-grid">
+    ${kpi("Total claimed",money(claimed),state.claims.length+" claims")}
+    ${kpi("Approved",money(approved),Math.round(approved/Math.max(1,claimed)*100)+"% of claimed","blue")}
+    ${kpi("In process",state.claims.filter(c=>["Submitted","Under review"].includes(c.status)).length,"With TPA / insurer","amber")}
+    ${kpi("Settled",state.claims.filter(c=>c.status==="Settled").length,"Payments received","violet")}
+  </div>
+  ${toolbarHTML("claims","Search claim, patient, insurer…","add-claim","New claim",statusSelect("claimStatus",["All","Submitted","Under review","Approved","Settled","Rejected"]))}
+  <section class="panel" style="padding:6px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Claim / Patient</th><th>Insurer</th><th>Claimed</th><th>Approved</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>${rows.map((c,i)=>`<tr>
+      <td><div class="person-cell">${avatar(patientName(c.patientId),i)}<div><strong>${esc(patientName(c.patientId))}</strong><small>${esc(c.id)} · Policy ${esc(c.policy)}</small></div></div></td>
+      <td>${esc(c.insurer)}</td><td><strong>${money(c.amount)}</strong></td><td>${money(c.approved)}</td><td>${fmtDate(c.date)}</td>
+      <td><select class="filter-select" style="min-width:140px" data-status-change="claim" data-id="${c.id}">
+        ${["Submitted","Under review","Approved","Settled","Rejected"].map(s=>`<option ${c.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
+    </tr>`).join("")||`<tr><td colspan="6"><div class="empty-state"><strong>No claims found</strong>Create a claim to track insurance.</div></td></tr>`}</tbody>
+  </table></div></section>`;
+}
+
+function renderHR(){
+  const q=filters.hr.toLowerCase();
+  const rows=state.employees.filter(e=>!q||[e.name,e.role,e.department,e.shift,e.attendance].join(" ").toLowerCase().includes(q));
+  const payroll=state.employees.reduce((s,e)=>s+e.salary,0);
+  return `
+  <div class="kpi-grid">
+    ${kpi("Staff on roster",state.employees.length,"Non-doctor employees")}
+    ${kpi("Present today",state.employees.filter(e=>e.attendance==="Present").length,"Marked attendance","blue")}
+    ${kpi("On leave / absent",state.employees.filter(e=>e.attendance!=="Present").length,"Need cover planning","amber")}
+    ${kpi("Monthly payroll",money(payroll),"Roster salary total","violet")}
+  </div>
+  ${toolbarHTML("hr","Search staff, role, department…","add-employee","Add staff member")}
+  <section class="panel" style="padding:6px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Employee</th><th>Role</th><th>Department</th><th>Shift</th><th>Attendance</th><th>Monthly salary</th></tr></thead>
+    <tbody>${rows.map((e,i)=>`<tr>
+      <td><div class="person-cell">${avatar(e.name,i)}<div><strong>${esc(e.name)}</strong><small>${esc(e.id)}</small></div></div></td>
+      <td>${esc(e.role)}</td><td>${esc(e.department)}</td><td>${esc(e.shift)}</td>
+      <td><select class="filter-select" style="min-width:125px" data-status-change="employee" data-id="${e.id}">
+        ${["Present","On leave","Absent"].map(s=>`<option ${e.attendance===s?"selected":""}>${s}</option>`).join("")}</select></td>
+      <td><strong>${money(e.salary)}</strong></td>
+    </tr>`).join("")||`<tr><td colspan="6"><div class="empty-state"><strong>No staff found</strong>Add a staff member to the roster.</div></td></tr>`}</tbody>
+  </table></div></section>`;
+}
+
+function renderAssets(){
+  const q=filters.assets.toLowerCase();
+  const rows=state.assets.filter(a=>!q||[a.id,a.name,a.category,a.location,a.status].join(" ").toLowerCase().includes(q));
+  return `
+  <div class="kpi-grid">
+    ${kpi("Total assets",state.assets.length,"Equipment & utilities")}
+    ${kpi("Working",state.assets.filter(a=>a.status==="Working").length,"In service","blue")}
+    ${kpi("Needs attention",state.assets.filter(a=>a.status!=="Working").length,"Maintenance / repair","amber")}
+    ${kpi("Asset value",money(state.assets.reduce((s,a)=>s+a.value,0)),"Recorded value","violet")}
+  </div>
+  ${toolbarHTML("assets","Search equipment, location…","add-asset","Add asset")}
+  <section class="panel" style="padding:6px"><div class="table-card" style="border:0"><table class="data-table">
+    <thead><tr><th>Equipment</th><th>Location</th><th>AMC / service due</th><th>Value</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${rows.map(a=>`<tr>
+      <td><strong>${esc(a.name)}</strong><br><small style="color:var(--muted)">${esc(a.id)} · ${esc(a.category)}</small></td>
+      <td>${esc(a.location)}</td><td>${fmtDate(a.amc)}</td><td>${money(a.value)}</td><td>${badge(a.status)}</td>
+      <td>${a.status!=="Working"?`<button class="btn btn-primary btn-sm" data-action="asset-service" data-id="${a.id}">Mark serviced</button>`:'<span style="color:var(--muted)">OK</span>'}</td>
+    </tr>`).join("")||`<tr><td colspan="6"><div class="empty-state"><strong>No assets found</strong>Add equipment to the register.</div></td></tr>`}</tbody>
+  </table></div></section>`;
+}
+
+function renderFeedback(){
+  const q=filters.feedback.toLowerCase();
+  const rows=state.feedback.filter(f=>!q||[f.id,f.category,f.message,f.status,patientName(f.patientId)].join(" ").toLowerCase().includes(q));
+  const avg=state.feedback.length?(state.feedback.reduce((s,f)=>s+f.rating,0)/state.feedback.length).toFixed(1):"0";
+  const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+  return `
+  <div class="kpi-grid">
+    ${kpi("Average rating",avg+" / 5",state.feedback.length+" patient responses")}
+    ${kpi("Open items",state.feedback.filter(f=>f.status==="Open").length,"Need resolution","amber")}
+    ${kpi("Resolved",state.feedback.filter(f=>f.status==="Resolved").length,"Closed feedback","blue")}
+    ${kpi("5-star ratings",state.feedback.filter(f=>f.rating===5).length,"Delighted patients","violet")}
+  </div>
+  ${toolbarHTML("feedback","Search feedback, category, patient…","add-feedback","Add feedback")}
+  <div class="doctor-grid">${rows.map((f,i)=>`
+    <article class="doctor-card">
+      <div class="doctor-top">${avatar(patientName(f.patientId),i)}<div><h3>${esc(patientName(f.patientId))}</h3><p>${esc(f.category)} · ${fmtDate(f.date)}</p></div><span style="margin-left:auto">${badge(f.status)}</span></div>
+      <p class="stars" aria-label="${f.rating} out of 5 stars">${stars(f.rating)}</p>
+      <p style="color:var(--muted)">“${esc(f.message)}”</p>
+      ${f.status==="Open"?`<div class="row-actions"><button data-action="feedback-resolve" data-id="${f.id}">Mark resolved</button></div>`:'<span style="color:var(--muted)">Resolved</span>'}
+    </article>`).join("")||'<div class="empty-state"><strong>No feedback found</strong>Add patient feedback to track quality.</div>'}</div>`;
 }
 
 /* ===== Modal forms ===== */
@@ -617,6 +868,92 @@ function labForm(){
     saveState(); renderConsole(); toast("Lab order created.");
   },"Create order");
 }
+function emergencyForm(){
+  const available=state.ambulances.filter(a=>a.status==="Available");
+  openModal("New emergency case","Register arrival and triage priority.",[
+    {name:"patientId",label:"Patient",type:"select",options:patientOptions(),required:true},
+    {name:"complaint",label:"Complaint / condition",required:true,placeholder:"Example: Chest pain, accident injury"},
+    {name:"triage",label:"Triage priority",type:"select",options:["Critical","Urgent","Stable"]},
+    {name:"ambulance",label:"Ambulance",type:"select",options:["Walk-in",...available.map(a=>a.id)]}
+  ],data=>{
+    const now=new Date();
+    state.emergencyCases.unshift({id:"EMG-"+(300+state.emergencyCases.length+1),...data,arrival:String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),status:"In treatment"});
+    const amb=state.ambulances.find(a=>a.id===data.ambulance);
+    if(amb) amb.status="On trip";
+    saveState(); renderConsole(); toast("Emergency case registered.");
+  },"Register case");
+}
+function surgeryForm(){
+  openModal("Schedule surgery","Book an operation theatre slot.",[
+    {name:"patientId",label:"Patient",type:"select",options:patientOptions(),required:true},
+    {name:"procedure",label:"Procedure",required:true,placeholder:"Example: Laparoscopic cholecystectomy"},
+    {name:"surgeon",label:"Surgeon",type:"select",options:doctorOptions(),required:true},
+    {name:"ot",label:"Theatre",type:"select",options:["OT-1","OT-2","OT-3","Cath Lab","Endoscopy Suite"]},
+    {name:"date",label:"Date",type:"date",value:dateOffset(1),required:true},
+    {name:"time",label:"Time",type:"time",value:"09:00",required:true},
+    {name:"anaesthesia",label:"Anaesthesia",type:"select",options:["General","Spinal","Local","Regional"]}
+  ],data=>{
+    state.surgeries.push({id:"OT-"+(800+state.surgeries.length+1),...data,status:"Scheduled"});
+    saveState(); renderConsole(); toast("Surgery scheduled.");
+  },"Schedule surgery");
+}
+function bloodRequestForm(){
+  openModal("New blood request","Request units from the blood bank.",[
+    {name:"patientId",label:"Patient",type:"select",options:patientOptions(),required:true},
+    {name:"group",label:"Blood group",type:"select",options:state.bloodStock.map(b=>({value:b.group,label:b.group+" · "+b.units+" units available"}))},
+    {name:"units",label:"Units required",type:"number",min:1,value:1,required:true},
+    {name:"department",label:"Department",type:"select",options:DEPARTMENTS}
+  ],data=>{
+    state.bloodRequests.unshift({id:"BLD-"+(400+state.bloodRequests.length+1),...data,units:Number(data.units),status:"Requested",date:dateOffset(0)});
+    saveState(); renderConsole(); toast("Blood request created.");
+  },"Create request");
+}
+function claimForm(){
+  openModal("New insurance claim","Track TPA / scheme approval and settlement.",[
+    {name:"patientId",label:"Patient",type:"select",options:patientOptions(),required:true},
+    {name:"insurer",label:"Insurer / scheme",required:true,placeholder:"Example: Star Health, Arogyasri"},
+    {name:"policy",label:"Policy / card number",required:true,placeholder:"Policy number"},
+    {name:"amount",label:"Claim amount (₹)",type:"number",min:1,required:true}
+  ],data=>{
+    state.claims.unshift({id:"CLM-"+(6000+state.claims.length+1),patientId:data.patientId,insurer:data.insurer,policy:data.policy,amount:Number(data.amount),approved:0,status:"Submitted",date:dateOffset(0)});
+    saveState(); renderConsole(); toast("Insurance claim submitted.");
+  },"Submit claim");
+}
+function employeeForm(){
+  openModal("Add staff member","Add to duty roster and payroll.",[
+    {name:"name",label:"Name",required:true,placeholder:"Full name"},
+    {name:"role",label:"Role",required:true,placeholder:"Example: Staff Nurse, Technician"},
+    {name:"department",label:"Department",type:"select",options:[...DEPARTMENTS,"Nursing","Pharmacy","Laboratory","Radiology","Front Office","Finance","Operation Theatre","Housekeeping"]},
+    {name:"shift",label:"Shift",type:"select",options:["Morning","Evening","Night","General"]},
+    {name:"salary",label:"Monthly salary (₹)",type:"number",min:0,required:true,value:30000}
+  ],data=>{
+    state.employees.push({id:uid("EMP"),...data,salary:Number(data.salary),attendance:"Present"});
+    saveState(); renderConsole(); toast("Staff member added to roster.");
+  },"Add staff");
+}
+function assetForm(){
+  openModal("Add asset","Register medical equipment or utility.",[
+    {name:"name",label:"Equipment name",required:true,placeholder:"Example: Ventilator, Dialysis machine"},
+    {name:"category",label:"Category",type:"select",options:["ICU Equipment","OT Equipment","Radiology","Laboratory","Utility","Furniture","IT Equipment"]},
+    {name:"location",label:"Location",required:true,placeholder:"Ward / block / room"},
+    {name:"amc",label:"AMC / service due",type:"date",value:dateOffset(180),required:true},
+    {name:"value",label:"Asset value (₹)",type:"number",min:0,required:true,value:100000}
+  ],data=>{
+    state.assets.unshift({id:"AST-"+(100+state.assets.length+1),...data,value:Number(data.value),status:"Working"});
+    saveState(); renderConsole(); toast("Asset added to register.");
+  },"Add asset");
+}
+function feedbackForm(){
+  openModal("Add patient feedback","Record rating, compliment or grievance.",[
+    {name:"patientId",label:"Patient",type:"select",options:patientOptions(),required:true},
+    {name:"rating",label:"Rating",type:"select",options:[5,4,3,2,1].map(n=>({value:n,label:n+" star"+(n>1?"s":"")}))},
+    {name:"category",label:"Category",type:"select",options:["Doctor care","Nursing care","Waiting time","Cleanliness","Billing","Food","Pharmacy","Overall"]},
+    {name:"message",label:"Feedback",type:"textarea",required:true,placeholder:"What did the patient say?"}
+  ],data=>{
+    state.feedback.unshift({id:"FB-"+(200+state.feedback.length+1),...data,rating:Number(data.rating),status:Number(data.rating)<=3?"Open":"Resolved",date:dateOffset(0)});
+    saveState(); renderConsole(); toast("Feedback recorded.");
+  },"Save feedback");
+}
 function bedClick(bed){
   if(bed.status==="Maintenance"){ toast("This bed is under maintenance."); return; }
   if(bed.patientId){
@@ -694,9 +1031,15 @@ function bindConsoleEvents(){
     filters[sel.dataset.filterSelect]=sel.value; renderConsole();
   }));
   $$("[data-status-change]").forEach(sel=>sel.addEventListener("change",()=>{
-    const list = sel.dataset.statusChange==="appointment"?state.appointments:state.labs;
-    const item = list.find(x=>x.id===sel.dataset.id);
-    if(item){ item.status=sel.value; saveState(); renderConsole(); toast("Status updated to "+sel.value+"."); }
+    const lists = {appointment:state.appointments,lab:state.labs,emergency:state.emergencyCases,surgery:state.surgeries,claim:state.claims,employee:state.employees};
+    const item = (lists[sel.dataset.statusChange]||[]).find(x=>x.id===sel.dataset.id);
+    if(item){
+      if(sel.dataset.statusChange==="employee") item.attendance=sel.value;
+      else item.status=sel.value;
+      if(sel.dataset.statusChange==="claim"&&sel.value==="Approved"&&!item.approved) item.approved=item.amount;
+      if(sel.dataset.statusChange==="claim"&&sel.value==="Settled"&&!item.approved) item.approved=item.amount;
+      saveState(); renderConsole(); toast("Updated to "+sel.value+".");
+    }
   }));
   $$("[data-action]").forEach(btn=>btn.addEventListener("click",()=>handleAction(btn.dataset.action,btn.dataset.id)));
 }
@@ -731,6 +1074,34 @@ function handleAction(action,id){
     if(inv){ inv.paid=inv.amount; inv.status="Paid"; saveState(); renderConsole(); toast("Balance collected. Invoice settled."); }
   }
   else if(action==="add-lab") labForm();
+  else if(action==="add-emergency") emergencyForm();
+  else if(action==="ambulance-toggle"){
+    const a=state.ambulances.find(x=>x.id===id);
+    if(a){ a.status=a.status==="Available"?"On trip":"Available"; saveState(); renderConsole(); toast(a.id+" is now "+a.status+"."); }
+  }
+  else if(action==="add-surgery") surgeryForm();
+  else if(action==="add-blood-request") bloodRequestForm();
+  else if(action==="blood-issue"){
+    const r=state.bloodRequests.find(x=>x.id===id);
+    const stock=state.bloodStock.find(b=>b.group===(r&&r.group));
+    if(r&&stock){
+      if(stock.units<r.units){ toast("Not enough "+r.group+" units in stock."); return; }
+      stock.units-=r.units; r.status="Issued"; saveState(); renderConsole();
+      toast(r.units+" unit(s) of "+r.group+" issued.");
+    }
+  }
+  else if(action==="add-claim") claimForm();
+  else if(action==="add-employee") employeeForm();
+  else if(action==="add-asset") assetForm();
+  else if(action==="asset-service"){
+    const a=state.assets.find(x=>x.id===id);
+    if(a){ a.status="Working"; a.amc=dateOffset(365); saveState(); renderConsole(); toast(a.name+" marked serviced."); }
+  }
+  else if(action==="add-feedback") feedbackForm();
+  else if(action==="feedback-resolve"){
+    const f=state.feedback.find(x=>x.id===id);
+    if(f){ f.status="Resolved"; saveState(); renderConsole(); toast("Feedback marked resolved."); }
+  }
   else if(action==="export-patients") downloadCSV("mediaxis-patients.csv",[["UHID","Name","Age","Gender","Mobile","Blood","Department","Doctor","Status","Last Visit"],...state.patients.map(p=>[p.uhid,p.name,p.age,p.gender,p.mobile,p.blood,p.department,p.doctor,p.status,p.visit])]);
   else if(action==="export-billing") downloadCSV("mediaxis-billing.csv",[["Invoice","Patient","Service","Amount","Paid","Balance","Payer","Status","Date"],...state.invoices.map(i=>[i.id,patientName(i.patientId),i.service,i.amount,i.paid,i.amount-i.paid,i.payer,i.status,i.date])]);
   else if(action==="export-inventory") downloadCSV("mediaxis-pharmacy.csv",[["Item ID","Name","Category","Batch","Expiry","Stock","Reorder Level","Unit Price","Stock Value"],...state.inventory.map(i=>[i.id,i.name,i.category,i.batch,i.expiry,i.stock,i.reorder,i.price,i.stock*i.price])]);

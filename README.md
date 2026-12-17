@@ -22,6 +22,13 @@ No database, backend or build step is required.
 - Pharmacy & inventory — stock control, low-stock alerts and valuation
 - Billing & insurance — invoices, balances, collections and CSV export
 - Laboratory — test orders and report status tracking
+- Emergency & ambulance — triage cases and fleet dispatch status
+- OT & surgery — theatre scheduling and procedure status
+- Blood bank — group-wise stock, requests and issue control
+- Insurance claims — TPA/scheme tracking to settlement
+- HR & payroll — duty roster, shifts, attendance and payroll totals
+- Assets & maintenance — equipment register and AMC tracking
+- Feedback & grievances — patient ratings and resolution tracking
 - Reports & analytics — collection rate, occupancy, department load, exports and print
 - Settings & access — hospital profile, role plan and demo data controls
 

@@ -179,6 +179,13 @@ body.console-mode .utility-bar,body.console-mode .site-header,body.console-mode 
   .module-detail{grid-template-columns:1fr}.module-detail ul{columns:1}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}
   .bar-chart{gap:7px}.donut-wrap{align-items:flex-start;flex-direction:column}.modal{padding:22px}.toolbar .btn{flex:1}
 }
+.blood-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-bottom:18px}
+.blood-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:18px 14px;text-align:center}
+.blood-card strong{display:block;font-size:1.5rem;color:var(--navy)}.blood-card span{display:block;font-weight:800;color:var(--teal-dark)}
+.blood-card small{color:var(--muted);font-size:.76rem}.blood-card.low{background:#fef2f2;border-color:#fecaca}.blood-card.low span{color:var(--red)}
+.stars{color:#f59e0b;font-size:1.25rem;letter-spacing:2px;margin:14px 0 4px}
+@media(max-width:1080px){.blood-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.blood-grid{grid-template-columns:repeat(2,1fr)}}
 @media print{
   .console-sidebar,.console-tools,.toolbar,.row-actions,.utility-bar,.site-header,.site-footer{display:none!important}
   .console-shell{grid-template-columns:1fr}.console-main{padding:0}body{background:#fff}
